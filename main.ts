@@ -1,17 +1,15 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Block Swap: a spot-the-difference game over two 512x512 scenes side by side.
+// The two scenes differ in a handful of splotches; the player taps (or clicks) each
+// difference before time runs out. Three rounds, three difficulty tiers, a best score
+// kept in this browser only.
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
-//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
-
+// Entrypoint gates (make.fun best-game-01):
+//   - game/ plain files, game/index.html at the root, sources JavaScript/HTML/CSS only.
+//   - screenshots/ with 3-4 PNG or JPEG renders (first by name is the cover), each at most
+//     256 KiB and rendered at 1280x480.
+//   - main.ts writes game/, screenshots/ and dossier.json to /output (or MAKEFUN_OUTPUT_DIR).
+//   - buildDossier (vendor/makefun-game.ts) produces the dossier; know it as-is and don't rework it.
+//   - Everything offline after build: no npm install, no fetch, no API keys.
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
 import { join } from 'node:path';
